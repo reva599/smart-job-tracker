@@ -159,6 +159,32 @@ The backend connects to PostgreSQL using the `pg` package and environment variab
 
 Refer to the `.env.example` file for the required database configuration.
 
+### Restore the Database Schema
+
+The repository includes the PostgreSQL schema file at:
+
+```text
+database/schema.sql
+```
+
+After creating the `smart_job_tracker` database, restore the database structure using PostgreSQL's command-line utility:
+
+```bash
+psql -U your_postgres_username -d smart_job_tracker -f database/schema.sql
+```
+
+Replace `your_postgres_username` with your PostgreSQL username. Enter your database password when prompted.
+
+Alternatively, open `database/schema.sql` in pgAdmin's Query Tool while connected to `smart_job_tracker`, then execute the SQL script.
+
+The schema script creates the required tables, sequences, and database structures. It does not contain application records or registered user data.
+
+### Backend Database Configuration
+
+Configure the PostgreSQL connection using the environment variables in `Backend/.env.example`.
+
+Create your own `Backend/.env` file with your local database credentials before starting the backend.
+
 ## Demo
 
 A live demo link will be added after deployment.
