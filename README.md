@@ -102,6 +102,63 @@ Run the frontend using the Live Server extension, or your preferred local static
 
 Configure PostgreSQL and create the required database before starting the backend. See the Database Setup section for details.
 
+### PostgreSQL Database Setup
+
+This project uses PostgreSQL as its relational database.
+
+**Database name:** `smart_job_tracker`
+
+**Tables:**
+
+#### 1. users
+
+Stores registered user information.
+
+| Column | Description |
+|---|---|
+| `id` | Auto-generated user ID |
+| `name` | User name |
+| `email` | User email address |
+| `password` | Bcrypt-hashed password |
+| `created_at` | Account creation timestamp |
+
+#### 2. applications
+
+Stores job application information for authenticated users.
+
+| Column | Description |
+|---|---|
+| `id` | Auto-generated application ID |
+| `company` | Company name |
+| `role` | Job role |
+| `location` | Job location |
+| `job_type` | Employment type |
+| `applied_date` | Date of application |
+| `status` | Application status |
+| `job_url` | Job posting URL |
+| `description` | Job description |
+| `resume_name` | Resume filename |
+| `user_id` | Associated user ID |
+| `created_at` | Record creation timestamp |
+
+### Create the Database
+
+Open PostgreSQL Query Tool and execute:
+
+```sql
+CREATE DATABASE smart_job_tracker;
+```
+
+Connect to the newly created database before creating its tables.
+
+**Important:** The table definitions above document the fields in the current application. The exact PostgreSQL `CREATE TABLE` scripts, including all constraints and nullability rules, still need to be exported from the existing database for a fully reproducible fresh installation.
+
+### Database Connection
+
+The backend connects to PostgreSQL using the `pg` package and environment variables.
+
+Refer to the `.env.example` file for the required database configuration.
+
 ## Demo
 
 A live demo link will be added after deployment.
@@ -202,14 +259,17 @@ The goal of this project is to build and deploy a practical full-stack applicati
 ## Screenshots
 
 ### Login Page
-<!-- Add login screenshot here -->
+
+![Smart Job Tracker Login Page](screenshots/login.png)
 
 ### Dashboard
-<!-- Add dashboard screenshot here -->
+
+![Smart Job Tracker Dashboard](screenshots/dashboard.png)
 
 ### Job Applications
-<!-- Add applications list screenshot here -->
+
+![Smart Job Tracker Applications List](screenshots/applications.png)
 
 ### Add / Edit Application
-<!-- Add application form screenshot here -->
 
+![Add Job Application](screenshots/add-application.png)
