@@ -299,3 +299,30 @@ The goal of this project is to build and deploy a practical full-stack applicati
 ### Add / Edit Application
 
 ![Add Job Application](screenshots/add-application.png)
+## 🚀 Smart Job Tracker – Backend Deployment
+
+### Backend Live URL
+https://smart-job-tracker-1-1mj0.onrender.com
+
+### Deployment Platform
+- Render
+
+### Database
+- Neon PostgreSQL
+
+### Deployment Status
+- Backend deployed successfully
+- Database connection configured
+- Root endpoint tested successfully
+- Status endpoint tested successfully (HTTP 200)
+
+### API Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/` | Check if API is running |
+| GET | `/api/status` | Check API health/status |
+| POST | `/api/auth/register` | User registration |
+| POST | `/api/auth/login` | User login |
+| GET | `/api/applications` | Retrieve job applications |
+

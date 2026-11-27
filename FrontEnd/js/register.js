@@ -1,53 +1,73 @@
-﻿const registerForm = document.getElementById("registerForm");
-if(registerForm){
-    registerForm.addEventListener("submit", function (event) {
-    event.preventDefault();
+﻿// Registration Form
+const registerForm = document.getElementById("registerForm");
 
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim().toLowerCase();
-    const password = document.getElementById("password").value;
-    const confirmPassword = document.getElementById("confirmPassword").value;
-    const message = document.getElementById("formMessage");
+if (registerForm) {
+    registerForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
 
-    message.className = "form-message error";
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim().toLowerCase();
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+        const message = document.getElementById("formMessage");
+        const submitButton = registerForm.querySelector('button[type="submit"]');
 
-    if(!name || !email) {
-        message.textContent = "Name and email are required.";
-        return;
-    }
-    //Email format validation
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if(!emailPattern.test(email)){
-        message.textContent = "Please enter a valid email address.";
-        return;
-    }
+        message.className = "form-message error";
+        message.textContent = "";
 
-    if (password.length < 8) {
-        message.textContent = "Password must contain at least 8 characters.";
-        return;
-    }
+        // Name and email validation
+        if (!name || !email) {
+            message.textContent = "Name and email are required.";
+            return;
+        }
 
-    if (password !== confirmPassword) {
-        message.textContent = "Passwords do not match. Please try again.";
-        return;
-    }
+        // Email validation
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    const users = JSON.parse(localStorage.getItem("smartJobTrackerUsers") || "{}");
+        if (!emailPattern.test(email)) {
+            message.textContent = "Please enter a valid email address.";
+            return;
+        }
 
-    if (users[email]) {
-        message.textContent = "An account with this email already exists. Please log in.";
-        return;
-    }
+        // Password validation
+        if (password.length < 8) {
+            message.textContent = "Password must contain at least 8 characters.";
+            return;
+        }
 
-    users[email] = { name, password };
-    localStorage.setItem("smartJobTrackerUsers", JSON.stringify(users));
+        // Confirm password validation
+        if (password !== confirmPassword) {
+            message.textContent = "Passwords do not match. Please try again.";
+            return;
+        }
 
-    message.className = "form-message success";
-    message.textContent = "Registration completed successfully! You can now log in.";
-    registerForm.reset();
+        // Prevent duplicate submissions
+        submitButton.disabled = true;
+        submitButton.textContent = "Creating account...";
+
+        try {
+            // Register through the backend API
+            const response = await register(name, email, password);
+
+            message.className = "form-message success";
+            message.textContent =
+                response.message || "Registration successful! You can now log in.";
+
+            registerForm.reset();
+
+        } catch (error) {
+            message.className = "form-message error";
+            message.textContent = error.message || "Registration failed. Please try again.";
+
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Create account";
+        }
     });
 }
-// 2. Password visibility toggle
+
+
+// Password visibility toggle
 const passwordInput = document.getElementById("password");
 const toggleButton = document.getElementById("togglePassword");
 
@@ -64,4 +84,3 @@ if (passwordInput && toggleButton) {
 
     });
 }
-

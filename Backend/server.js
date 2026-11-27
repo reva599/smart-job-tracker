@@ -18,20 +18,30 @@ app.use((req, res, next) => {
 });
 
 // ==========================================
-// 2. CORS CONFIGURATION
+// CORS CONFIGURATION
 // ==========================================
 
 const allowedOrigins = [
     "http://127.0.0.1:5500",
     "http://localhost:5500",
     "http://127.0.0.1:5501",
-    "http://localhost:5501"
+    "http://localhost:5501",
+    "https://smart-job-tracker-zltr.netlify.app"
 ];
+
+// Normalize FRONTEND_URL (remove trailing slash)
+if (process.env.FRONTEND_URL) {
+    const frontendURL = process.env.FRONTEND_URL.replace(/\/$/, "");
+
+    if (!allowedOrigins.includes(frontendURL)) {
+        allowedOrigins.push(frontendURL);
+    }
+}
 
 app.use(cors({
     origin: function (origin, callback) {
 
-        // Allow requests without an origin (e.g., Postman)
+        // Allow requests without origin (Postman, server requests)
         if (!origin) {
             return callback(null, true);
         }
@@ -40,13 +50,11 @@ app.use(cors({
             return callback(null, true);
         }
 
-        const error = new Error("Origin not allowed by CORS");
-        error.statusCode = 403;
-
-        return callback(error);
+        console.log("Blocked CORS origin:", origin);
+        return callback(new Error("Origin not allowed by CORS"));
     },
 
-    methods: ["GET", "POST", "PUT", "DELETE"],
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
 
     allowedHeaders: ["Content-Type", "Authorization"]
 }));

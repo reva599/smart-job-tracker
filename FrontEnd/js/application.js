@@ -1,36 +1,20 @@
-// JWT Authentication check
+
+ // JWT Authentication check
 if (!isAuthenticated()) {
     window.location.replace("login.html");
 }
-
-const STORAGE_KEY = "smartJobTrackerApplications";
 
 const applicationForm = document.getElementById("applicationForm");
 const message = document.getElementById("formMessage");
 const submitButton = applicationForm.querySelector('button[type="submit"]');
 
-// 1. Get applications from Local Storage
-function getApplications() {
-    try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-    } catch (error) {
-        console.error("Error reading applications:", error);
-        return [];
-    }
-}
-
-// 2. Save applications to Local Storage
-function saveApplications(applications) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(applications));
-}
-
-// 3. Detect Edit Mode from URL
+// 1. Detect Edit Mode from URL
 const params = new URLSearchParams(window.location.search);
 const editId = params.get("edit");
 
 let editingApplication = null;
 
-// 4. Load existing application from backend in Edit Mode
+// 2. Load existing application from backend in Edit Mode
 if (editId) {
 
     apiGet(`/applications/${editId}`)
@@ -93,7 +77,7 @@ if (editId) {
         });
 }
 
-// 5. Form submission
+// 3. Form submission
 applicationForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
@@ -114,13 +98,13 @@ applicationForm.addEventListener("submit", function (event) {
 
     message.className = "form-message error";
 
-    // 6. Validate required values
+    // 4. Validate required values
     if (!company || !role || !location || !jobType || !appliedDate || !status) {
         message.textContent = "Please complete all required fields.";
         return;
     }
 
-    // 7. Validate URL if provided
+    // 5. Validate URL if provided
     if (jobUrl) {
         try {
             const url = new URL(jobUrl);
@@ -135,79 +119,76 @@ applicationForm.addEventListener("submit", function (event) {
         }
     }
 
-    // 8. Get existing applications
-    const applications = getApplications();
+    // 6. Edit existing application (Backend API - PUT)
+    if (editingApplication) {
 
-  // 9. Edit existing application (Backend API - PUT)
-if (editingApplication) {
+        const updatedApplication = {
+            company: company,
+            role: role,
+            status: status
+        };
 
-    const updatedApplication = {
+        apiPut(`/applications/${editId}`, updatedApplication)
+            .then(function (response) {
+
+                message.className = "form-message success";
+                message.textContent = "Application updated successfully!";
+
+                console.log("Updated Application:", response);
+
+                // Return to applications list
+                setTimeout(function () {
+                    window.location.href = "applications.html";
+                }, 1200);
+
+            })
+            .catch(function (error) {
+
+                message.className = "form-message error";
+                message.textContent =
+                    "Failed to update application: " + error.message;
+
+                console.error("Update application error:", error);
+
+            });
+
+        return;
+    }
+
+    // 7. Add new application (Backend API - POST)
+
+    // Prepare payload using backend field names
+    const newApplication = {
         company: company,
         role: role,
-        status: status
+        location: location,
+        job_type: jobType,
+        applied_date: appliedDate,
+        status: status,
+        job_url: jobUrl,
+        description: description,
+        resume_name: newResumeName
     };
 
-    apiPut(`/applications/${editId}`, updatedApplication)
+    // Send application to backend
+    apiPost("/applications", newApplication)
         .then(function (response) {
 
             message.className = "form-message success";
-            message.textContent = "Application updated successfully!";
+            message.textContent = "Job application saved successfully!";
 
-            console.log("Updated Application:", response);
+            console.log("Created Application:", response);
 
-            // Return to applications list
-            setTimeout(function () {
-                window.location.href = "applications.html";
-            }, 1200);
+            applicationForm.reset();
 
         })
         .catch(function (error) {
 
             message.className = "form-message error";
             message.textContent =
-                "Failed to update application: " + error.message;
+                "Failed to save application: " + error.message;
 
-            console.error("Update application error:", error);
+            console.error("Create application error:", error);
 
         });
-
-    return;
-}
-
- // 10. Add new application (Backend API)
-
-// Prepare payload using backend field names
-const newApplication = {
-    company: company,
-    role: role,
-    location: location,
-    job_type: jobType,
-    applied_date: appliedDate,
-    status: status,
-    job_url: jobUrl,
-    description: description,
-    resume_name: newResumeName
-};
-
-// Send application to backend
-apiPost("/applications", newApplication)
-    .then(function (response) {
-
-        message.className = "form-message success";
-        message.textContent = "Job application saved successfully!";
-
-        console.log("Created application:", response);
-
-        applicationForm.reset();
-
-    })
-    .catch(function (error) {
-
-        message.className = "form-message error";
-        message.textContent =
-            "Failed to save application: " + error.message;
-
-        console.error("Create application error:", error);
-
-    });
 });
