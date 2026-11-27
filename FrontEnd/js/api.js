@@ -1,5 +1,15 @@
 
-const API_BASE_URL = "http://localhost:3000/api";
+// Detect local development environment
+const isLocalEnvironment = [
+    "localhost",
+    "127.0.0.1"
+].includes(window.location.hostname);
+
+// API URL for local and production environments
+const API_BASE_URL = isLocalEnvironment
+    ? "http://localhost:3000/api"
+    : "https://smart-job-tracker-54xf.onrender.com/api";
+
 
 // Generic API request function
 async function apiRequest(endpoint, options = {}) {
@@ -24,11 +34,13 @@ async function apiRequest(endpoint, options = {}) {
         // Parse response
         const data = await response.json();
 
-       // Handle expired or invalid authentication
-        if (response.status === 401 && token &&
+        // Handle expired or invalid authentication
+        if (
+            response.status === 401 &&
+            token &&
             !endpoint.includes("/auth/login") &&
-            !endpoint.includes("/auth/register")) {
-
+            !endpoint.includes("/auth/register")
+        ) {
             localStorage.removeItem("token");
             localStorage.removeItem("user");
 
@@ -52,12 +64,14 @@ async function apiRequest(endpoint, options = {}) {
     }
 }
 
+
 // GET request
 async function apiGet(endpoint) {
     return apiRequest(endpoint, {
         method: "GET"
     });
 }
+
 
 // POST request
 async function apiPost(endpoint, body) {
@@ -67,6 +81,7 @@ async function apiPost(endpoint, body) {
     });
 }
 
+
 // PUT request
 async function apiPut(endpoint, body) {
     return apiRequest(endpoint, {
@@ -74,6 +89,7 @@ async function apiPut(endpoint, body) {
         body: JSON.stringify(body)
     });
 }
+
 
 // DELETE request
 async function apiDelete(endpoint) {
