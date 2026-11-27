@@ -1,0 +1,229 @@
+/* ========================================
+   APPLICATIONS LIST PAGE
+======================================== */
+
+.application-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.application-controls input[type="search"] {
+    flex: 1;
+    min-width: 220px;
+    padding: 12px 15px;
+    border: 1px solid #dfe3ee;
+    border-radius: 10px;
+    outline: none;
+    background: #ffffff;
+    color: #252b3b;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.application-controls input[type="search"]:focus {
+    border-color: #7c6ce7;
+    box-shadow: 0 0 0 3px rgba(124, 108, 231, 0.12);
+}
+
+.application-controls select {
+    min-width: 170px;
+    padding: 12px 14px;
+    border: 1px solid #dfe3ee;
+    border-radius: 10px;
+    outline: none;
+    background: #ffffff;
+    color: #353b4d;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.application-controls select:focus {
+    border-color: #7c6ce7;
+}
+
+
+/* ========================================
+   APPLICATION TABLE
+======================================== */
+
+.applications-panel .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.applications-panel table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.applications-panel thead th {
+    padding: 14px 12px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: #8a91a5;
+    border-bottom: 1px solid #e9ecf4;
+    white-space: nowrap;
+}
+
+.applications-panel tbody td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #edf0f6;
+    color: #50586c;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.applications-panel tbody tr:hover {
+    background: #fafbff;
+}
+
+
+/* Company and role */
+
+.applications-panel tbody td strong {
+    display: block;
+    color: #252b3b;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.applications-panel tbody td small {
+    display: block;
+    color: #8a91a5;
+    font-size: 12px;
+}
+
+
+/* ========================================
+   STATUS BADGES
+======================================== */
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #f0edff;
+    color: #7561d8;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   EMPTY STATE
+======================================== */
+
+.empty-message {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.empty-message h3 {
+    margin: 12px 0 8px;
+    color: #33394b;
+}
+
+.empty-message p {
+    color: #858ca0;
+    margin-bottom: 20px;
+}
+
+.empty-message .empty-icon {
+    font-size: 30px;
+    color: #a3a9bd;
+}
+
+
+/* ========================================
+   APPLICATION COUNT
+======================================== */
+
+#applicationCount {
+    color: #525a6d;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   RESPONSIVE — APPLICATIONS PAGE
+======================================== */
+
+@media (max-width: 768px) {
+
+    /* Prevent the panel from expanding the page width */
+    .dashboard-main,
+    .dashboard-content,
+    .applications-panel {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Header */
+    .dashboard-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    /* Search and filter */
+    .application-controls {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .application-controls input[type="search"],
+    .application-controls select {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    /* Table scrolling stays inside its own container */
+    .applications-panel .table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Preserve readable column widths */
+    .applications-panel table {
+        width: 700px;
+        min-width: 700px;
+        table-layout: auto;
+    }
+
+    /* Keep table cells readable */
+    .applications-panel thead th,
+    .applications-panel tbody td {
+        white-space: nowrap;
+    }
+
+    /* Company and role can wrap */
+    .applications-panel tbody td:first-child {
+        white-space: normal;
+        min-width: 160px;
+    }
+
+    /* Keep actions visible and usable when scrolling */
+    .applications-panel tbody td:last-child {
+        min-width: 130px;
+    }
+
+    .applications-panel .edit-btn,
+    .applications-panel .delete-btn {
+        margin: 3px;
+    }
+}

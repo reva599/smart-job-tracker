@@ -1,0 +1,258 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Smart Job Tracker</title>
+
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/dashboard.css">
+    <link rel="stylesheet" href="CSS/responsive.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <a class="side-brand" href="dashboard.html">
+            <span class="brand-mark">S</span>
+            <span>Smart Job Tracker</span>
+        </a>
+
+        <span class="side-label">WORKSPACE</span>
+
+        <nav class="side-nav">
+
+            <a class="active" href="dashboard.html">
+                <span>▦</span> Overview
+            </a>
+
+            <a href="applications.html">
+                <span>▣</span> Applications
+            </a>
+
+            <a href="application.html">
+                <span>＋</span> Add application
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="side-tip">
+                <span>✦</span>
+                <strong>Keep your momentum</strong>
+                <p>Every application is a step closer to your next opportunity.</p>
+            </div>
+
+            <button id="logoutButton" class="logout-button">
+                ↪ <span>Log out</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Dashboard -->
+    <main class="dashboard-main">
+
+        <!-- Welcome Header -->
+        <header class="dashboard-top">
+
+            <div>
+                <span class="eyebrow">YOUR CAREER WORKSPACE</span>
+
+                <h1>
+                    Welcome back,
+                    <span id="welcomeName">there</span>
+                    <span class="wave">✦</span>
+                </h1>
+
+                <p>
+                    Here’s your job search at a glance.
+                    Keep moving toward what’s next.
+                </p>
+            </div>
+
+            <a class="primary-button add-button" href="application.html">
+                <span>＋</span> Add application
+            </a>
+
+        </header>
+
+
+        <!-- Dashboard Statistics -->
+        <section class="dashboard-stats">
+
+            <!-- Total Applications -->
+            <article class="stat-card stat-main">
+
+                <div class="stat-icon">▣</div>
+
+                <span>Total applications</span>
+
+                <strong id="totalApplications">0</strong>
+
+                <small>All your opportunities in one place</small>
+
+                <div class="stat-decoration">↗</div>
+
+            </article>
+
+
+            <!-- In Progress -->
+            <article class="stat-card">
+
+                <div class="stat-icon purple">◷</div>
+
+                <span>In progress</span>
+
+                <strong id="pendingApplications">0</strong>
+
+                <small>Applications still active</small>
+
+            </article>
+
+
+            <!-- Interviews -->
+            <article class="stat-card">
+
+                <div class="stat-icon teal">✧</div>
+
+                <span>Interviews</span>
+
+                <strong id="interviewApplications">0</strong>
+
+                <small>Opportunities to shine</small>
+
+            </article>
+
+
+            <!-- Offers -->
+            <article class="stat-card">
+
+                <div class="stat-icon amber">✓</div>
+
+                <span>Offers</span>
+
+                <strong id="offerApplications">0</strong>
+
+                <small>Your hard work is paying off</small>
+
+            </article>
+
+        </section>
+
+
+        <!-- Dashboard Content -->
+        <section class="dashboard-content">
+
+
+            <!-- Recent Applications -->
+            <div class="panel applications-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <span class="eyebrow">YOUR JOB SEARCH</span>
+                        <h2>Recent applications</h2>
+                    </div>
+
+                    <a href="applications.html">
+                        View all <span>→</span>
+                    </a>
+
+                </div>
+
+
+                <!-- Applications Table -->
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Company & role</th>
+                                <th>Applied</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="applicationTable">
+
+                            <!-- JavaScript inserts saved applications here -->
+
+                            <tr class="empty-row">
+                                <td colspan="3">
+                                    <span class="empty-icon">▤</span>
+
+                                    <strong>
+                                        Your next opportunity starts here
+                                    </strong>
+
+                                    <small>
+                                        Add an application to start tracking your progress.
+                                    </small>
+
+                                    <a href="application.html">
+                                        ＋ Add your first application
+                                    </a>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- Focus Panel -->
+            <aside class="panel focus-panel">
+
+                <span class="focus-icon">✦</span>
+
+                <span class="eyebrow">A FRESH START</span>
+
+                <h2>Make your next move count.</h2>
+
+                <p>
+                    Keep your job search organized and stay ready
+                    for the right opportunity.
+                </p>
+
+                <a class="focus-link" href="applications.html">
+                    Track an application <span>→</span>
+                </a>
+
+                <div class="focus-orbit"></div>
+
+            </aside>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            Smart Job Tracker
+            <span>·</span>
+            Your next chapter starts here.
+        </footer>
+
+    </main>
+
+
+    <!-- Dashboard JavaScript -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>

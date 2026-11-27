@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Application | Smart Job Tracker</title>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/application.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header>
+        <h1>Smart Job Tracker</h1>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="application.html">Add Application</a>
+            <a href="login.html">Logout</a>
+        </nav>
+    </header>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main>
+
+        <section class="application-section">
+
+            <!-- Page Heading -->
+            <h2>Add New Job Application</h2>
+
+            <p class="page-subtitle">
+                Keep track of your job applications and opportunities.
+            </p>
+
+
+            <!-- ================= APPLICATION FORM ================= -->
+            <form id="applicationForm">
+
+                <div class="form-grid">
+
+
+                    <!-- 1. Company Name -->
+                    <div class="form-group">
+                        <label for="company">Company Name</label>
+
+                        <input
+                            type="text"
+                            id="company"
+                            name="company"
+                            placeholder="Enter company name"
+                            required
+                        >
+                    </div>
+
+
+                    <!-- 2. Job Role -->
+                    <div class="form-group">
+                        <label for="role">Job Role</label>
+
+                        <input
+                            type="text"
+                            id="role"
+                            name="role"
+                            placeholder="Enter job role"
+                            required
+                        >
+                    </div>
+
+
+                    <!-- 3. Job Location -->
+                    <div class="form-group">
+                        <label for="location">Job Location</label>
+
+                        <input
+                            type="text"
+                            id="location"
+                            name="location"
+                            placeholder="Enter job location"
+                            required
+                        >
+                    </div>
+
+
+                    <!-- 4. Job Type -->
+                    <div class="form-group">
+                        <label for="jobType">Job Type</label>
+
+                        <select
+                            id="jobType"
+                            name="jobType"
+                            required
+                        >
+                            <option value="">Select Job Type</option>
+                            <option value="Full-Time">Full-Time</option>
+                            <option value="Part-Time">Part-Time</option>
+                            <option value="Internship">Internship</option>
+                            <option value="Remote">Remote</option>
+                        </select>
+                    </div>
+
+
+                    <!-- 5. Applied Date -->
+                    <div class="form-group">
+                        <label for="appliedDate">Applied Date</label>
+
+                        <input
+                            type="date"
+                            id="appliedDate"
+                            name="appliedDate"
+                            required
+                        >
+                    </div>
+
+
+                    <!-- 6. Application Status -->
+                    <div class="form-group">
+                        <label for="status">Application Status</label>
+
+                        <select
+                            id="status"
+                            name="status"
+                            required
+                        >
+                            <option value="">Select Status</option>
+                            <option value="Applied">Applied</option>
+                            <option value="Resume Screening">Resume Screening</option>
+                            <option value="Shortlisted">Shortlisted</option>
+                            <option value="Interview">Interview</option>
+                            <option value="Selected">Selected</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+
+
+                    <!-- 7. Job Posting URL -->
+                    <div class="form-group full-width">
+                        <label for="jobUrl">Job Posting URL</label>
+
+                        <input
+                            type="url"
+                            id="jobUrl"
+                            name="jobUrl"
+                            placeholder="https://example.com/job"
+                        >
+                    </div>
+
+
+                    <!-- 8. Job Description -->
+                    <div class="form-group full-width">
+                        <label for="description">Job Description</label>
+
+                        <textarea
+                            id="description"
+                            name="description"
+                            rows="5"
+                            placeholder="Enter job description"
+                        ></textarea>
+                    </div>
+
+
+                    <!-- 9. Resume Upload -->
+                    <div class="form-group full-width">
+                        <label for="resume">Upload Resume</label>
+
+                        <input
+                            type="file"
+                            id="resume"
+                            name="resume"
+                            accept=".pdf,.doc,.docx"
+                        >
+
+                        <small>
+                            Accepted formats: PDF, DOC, DOCX
+                        </small>
+                    </div>
+
+
+                    <!-- 10. Validation Message -->
+                    <div class="form-group full-width">
+                        <p
+                            id="formMessage"
+                            class="form-message"
+                            role="status"
+                        ></p>
+                    </div>
+
+
+                    <!-- 11. Form Buttons -->
+                    <div class="form-group full-width">
+                        <div class="form-actions">
+
+                            <button type="submit">
+                                Save Application
+                            </button>
+
+                            <button type="reset">
+                                Clear Form
+                            </button>
+
+                        </div>
+                    </div>
+
+
+                </div>
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <p>Smart Job Tracker &copy; 2026</p>
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script src="js/api.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <script src="js/application.js" defer></script>
+
+</body>
+</html>

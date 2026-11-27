@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in | Smart Job Tracker</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/responsive.css">
+  </head>
+  <body class="auth-page">
+    <a class="auth-brand" href="index.html">
+      <span class="brand-mark">S</span> Smart Job Tracker</a>
+    <main class="auth-layout">
+      <section class="auth-card">
+        <div class="auth-heading">
+          <span class="eyebrow">WELCOME BACK</span>
+          <h1>Log in to your account</h1>
+          <p>Pick up where you left off in your job search.</p>
+        </div>
+        <form id="loginForm">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+          <button class="primary-button form-button" type="submit">Log in</button>
+          <p id="formMessage" class="form-message" role="status" aria-live="polite">
+          </p>
+        </form>
+        <p class="auth-switch">Don't have an account? <a href="register.html">Create an account</a>
+        </p>
+      </section>
+      <aside class="auth-aside">
+        <div class="aside-orbit">
+          <span>✓</span>
+          <i>
+          </i>
+          <i>
+          </i>
+        </div>
+        <span class="eyebrow">ONE PLACE. MORE MOMENTUM.</span>
+        <h2>Your next opportunity is closer than you think.</h2>
+        <p>Track applications, get ready for interviews, and celebrate every step forward.</p>
+        <div class="aside-dots">
+          <i>
+          </i>
+          <i>
+          </i>
+          <i>
+          </i>
+        </div>
+      </aside>
+    </main>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/login.js"></script>
+  </body>
+</html>

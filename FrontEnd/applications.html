@@ -1,0 +1,179 @@
+# applications.html
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Applications | Smart Job Tracker</title>
+
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/dashboard.css">
+    <link rel="stylesheet" href="CSS/responsive.css">
+    <link rel="stylesheet" href="CSS/applications.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <a class="side-brand" href="dashboard.html">
+            <span class="brand-mark">S</span>
+            <span>Smart Job Tracker</span>
+        </a>
+
+        <span class="side-label">WORKSPACE</span>
+
+        <nav class="side-nav">
+
+            <a href="dashboard.html">
+                <span>▦</span> Overview
+            </a>
+
+            <a class="active" href="applications.html">
+                <span>▣</span> Applications
+            </a>
+
+            <a href="application.html">
+                <span>＋</span> Add application
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="side-tip">
+                <span>✦</span>
+                <strong>Keep your momentum</strong>
+                <p>Every application is a step closer to your next opportunity.</p>
+            </div>
+
+            <button id="logoutButton" class="logout-button">
+                ↪ <span>Log out</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <!-- Page Header -->
+        <header class="dashboard-top">
+
+            <div>
+                <span class="eyebrow">YOUR JOB SEARCH</span>
+                <h1>Applications</h1>
+                <p>Manage and keep track of all your job applications.</p>
+            </div>
+
+            <a class="primary-button add-button" href="application.html">
+                ＋ Add application
+            </a>
+
+        </header>
+
+
+        <!-- Applications Panel -->
+        <section class="dashboard-content">
+
+            <div class="panel applications-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <span class="eyebrow">APPLICATION TRACKER</span>
+                        <h2>All applications</h2>
+                    </div>
+
+                    <span id="applicationCount">0 applications</span>
+
+                </div>
+
+
+                <!-- Search and Filter -->
+                <div class="application-controls">
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search company or job role..."
+                    >
+
+                    <select id="statusFilter">
+                        <option value="All">All statuses</option>
+                        <option value="Applied">Applied</option>
+                        <option value="Resume Screening">Resume Screening</option>
+                        <option value="Shortlisted">Shortlisted</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Selected">Selected</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+
+                </div>
+
+
+                <!-- Applications Table -->
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Company & Role</th>
+                                <th>Location</th>
+                                <th>Applied Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="applicationsList">
+
+                            <!-- JavaScript loads application records here -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- Empty Message -->
+                <div id="emptyMessage" class="empty-message" hidden>
+                    <span class="empty-icon">▤</span>
+                    <h3>No applications found</h3>
+                    <p>Your saved applications will appear here.</p>
+
+                    <a href="application.html" class="primary-button">
+                        ＋ Add application
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            Smart Job Tracker
+            <span>·</span>
+            Your next chapter starts here.
+        </footer>
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script src="js/api.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <script src="js/applications-list.js" defer></script>
+</body>
+</html>
+```
