@@ -1,16 +1,25 @@
+
 const { Pool } = require("pg");
 require("dotenv").config();
 
-// Required database environment variables
-const requiredEnv = [
-    "PG_HOST",
-    "PG_PORT",
-    "PG_DATABASE",
-    "PG_USER",
-    "PG_PASSWORD"
-];
+console.log("NODE_ENV:", process.env.NODE_ENV);
+console.log("DATABASE_URL exists:", Boolean(process.env.DATABASE_URL));
+console.log("DATABASE_URL length:", process.env.DATABASE_URL?.length || 0);
 
-// Validate environment variables
+// Support either a hosted database URL or local PostgreSQL settings.
+const databaseUrl = process.env.DATABASE_URL?.trim();
+
+const requiredEnv = databaseUrl
+    ? []
+    : [
+        "PG_HOST",
+        "PG_PORT",
+        "PG_DATABASE",
+        "PG_USER",
+        "PG_PASSWORD"
+    ];
+
+// Validate required environment variables.
 const missingEnv = requiredEnv.filter(
     (variable) => !process.env[variable]
 );
@@ -22,20 +31,29 @@ if (missingEnv.length > 0) {
     process.exit(1);
 }
 
-// Create PostgreSQL connection pool
-const pool = new Pool({
-    host: process.env.PG_HOST,
-    port: Number(process.env.PG_PORT),
-    database: process.env.PG_DATABASE,
-    user: process.env.PG_USER,
-    password: process.env.PG_PASSWORD,
-    connectionTimeoutMillis: 5000
-});
+// Configure the PostgreSQL connection.
+const poolConfig = databaseUrl
+    ? {
+        // Hosted PostgreSQL (Neon).
+        // Keep sslmode=require in the supplied connection URL.
+        connectionString: databaseUrl,
+        connectionTimeoutMillis: 5000
+    }
+    : {
+        // Local PostgreSQL.
+        host: process.env.PG_HOST,
+        port: Number(process.env.PG_PORT),
+        database: process.env.PG_DATABASE,
+        user: process.env.PG_USER,
+        password: process.env.PG_PASSWORD,
+        connectionTimeoutMillis: 5000
+    };
 
-// Handle pool errors
+const pool = new Pool(poolConfig);
+
+// Handle unexpected PostgreSQL pool errors.
 pool.on("error", (error) => {
     console.error("Unexpected PostgreSQL pool error:", error.message);
 });
 
-// Export pool for other backend modules
 module.exports = pool;
