@@ -126,7 +126,7 @@ applicationForm.addEventListener("submit", function (event) {
         role: role,
         location: location,
         job_type: jobType,
-        applied_date: appliedDate,
+        applied_date: appliedDate.substring(0, 10),
         status: status,
         job_url: jobUrl,
         description: description,
