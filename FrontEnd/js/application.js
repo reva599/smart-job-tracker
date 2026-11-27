@@ -132,6 +132,9 @@ applicationForm.addEventListener("submit", function (event) {
         description: description,
         resume_name: newResumeName
     };
+    console.log("Applied Date Value:", appliedDate);
+    console.log("Applied Date Sent:", updatedApplication.applied_date);
+    console.log("Update Payload:", updatedApplication);
 
         apiPut(`/applications/${editId}`, updatedApplication)
             .then(function (response) {
