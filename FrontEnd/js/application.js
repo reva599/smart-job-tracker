@@ -121,12 +121,17 @@ applicationForm.addEventListener("submit", function (event) {
 
     // 6. Edit existing application (Backend API - PUT)
     if (editingApplication) {
-
-        const updatedApplication = {
-            company: company,
-            role: role,
-            status: status
-        };
+    const updatedApplication = {
+        company: company,
+        role: role,
+        location: location,
+        job_type: jobType,
+        applied_date: appliedDate,
+        status: status,
+        job_url: jobUrl,
+        description: description,
+        resume_name: newResumeName
+    };
 
         apiPut(`/applications/${editId}`, updatedApplication)
             .then(function (response) {
