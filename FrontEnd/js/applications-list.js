@@ -305,10 +305,12 @@ async function editApplication(id) {
     );
     if (job_type === null) return;
 
-    const applied_date = prompt(
-        "Applied date (YYYY-MM-DD):",
-        application.applied_date || ""
-    );
+   const applied_date = prompt(
+    "Applied date (YYYY-MM-DD):",
+    application.applied_date
+        ? application.applied_date.substring(0, 10)
+        : ""
+);
     if (applied_date === null) return;
 
     const status = prompt(
@@ -335,12 +337,18 @@ async function editApplication(id) {
     );
     if (resume_name === null) return;
 
+
+    const trimmedAppliedDate = applied_date.trim();
+    const formattedAppliedDate = /^\d{4}-\d{2}-\d{2}/.test(trimmedAppliedDate)
+        ? trimmedAppliedDate.substring(0, 10)
+        : trimmedAppliedDate;
+
     const updatedApplication = {
         company: company.trim(),
         role: role.trim(),
         location: location.trim(),
         job_type: job_type.trim(),
-        applied_date: applied_date.trim(),
+        applied_date: formattedAppliedDate,
         status: status.trim(),
         job_url: job_url.trim(),
         description: description.trim(),
