@@ -8,7 +8,7 @@ const isLocalEnvironment = [
 // API URL for local and production environments
 const API_BASE_URL = isLocalEnvironment
     ? "http://localhost:3000/api"
-    : "https://smart-job-tracker-54xf.onrender.com/api";
+    : "https://smart-job-tracker-1-1mj0.onrender.com/api";
 
 
 // Generic API request function
