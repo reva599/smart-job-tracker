@@ -468,6 +468,17 @@ a:focus-visible,button:focus-visible,input:focus-visible {
   font-size:13px
 }
 
+.auth-heading .auth-disclosure {
+  margin-top:12px;
+  padding:10px 12px;
+  border:1px solid #dbe5f3;
+  border-radius:8px;
+  background:#f7f9fc;
+  color:#475467;
+  font-size:12px;
+  line-height:1.5
+}
+
 .auth-card form {
   display:flex;
   flex-direction:column;
@@ -829,6 +840,13 @@ a:focus-visible,button:focus-visible,input:focus-visible {
     font-size: 11px;
 }
 
+.preview-disclaimer {
+    margin: 16px 0 0;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
 .preview-stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1031,6 +1049,13 @@ a:focus-visible,button:focus-visible,input:focus-visible {
     padding-top: 20px;
     margin-top: 20px;
     font-size: 12px;
+}
+
+.home-footer .site-disclaimer {
+    max-width: 620px;
+    margin: 12px auto 0;
+    font-size: 12px;
+    line-height: 1.6;
 }
 #togglePassword {
     width: 100%;
